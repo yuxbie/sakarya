@@ -371,7 +371,35 @@ export function createViewer(host: HTMLElement, onStats: (s: Stats) => void) {
     return new Blob([data as ArrayBuffer], { type: 'model/gltf-binary' })
   }
 
+  async function measure(def: AssetDef) {
+    const tris: number[] = []
+    let calls = 0, colliders = 0, ms = 0, title = def.title
+    for (const lod of [0, 1, 2]) {
+      const t = performance.now()
+      const b = await buildAsset(def, {}, lod)
+      if (lod === 0) {
+        ms = Math.round(performance.now() - t)
+        colliders = b.colliders.length
+        b.object.traverse((o) => { if ((o as THREE.Mesh).isMesh) calls++ })
+      }
+      tris.push(countTriangles(b.object))
+      disposeObject(b.object)
+    }
+    return { title, tris, calls, colliders, ms } as { title: string; tris: number[]; calls: number; colliders: number; ms: number; glb?: string; mb?: string; meshes?: number }
+  }
+  /** GLB paketini dışa aktarır, yeniden içe aktarır ve doğrulama için base64 döndürür */
+  async function roundTrip(def: AssetDef) {
+    const blob = await exportGLB(def, {}, 'paket')
+    const back = await loader.parseAsync(await blob.arrayBuffer(), '')
+    let meshes = 0
+    back.scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) meshes++ })
+    const glb = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob) })
+    return { glb, mb: (blob.size / 1e6).toFixed(2), meshes }
+  }
+
   return {
+    measure,
+    roundTrip,
     /** Karşılaştırma: dışarıdan bir GLB'yi aynı ışık ve kamerayla gösterir */
     async showExternal(url: string) {
       current = null

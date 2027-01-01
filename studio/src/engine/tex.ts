@@ -6,7 +6,7 @@ import { assetUrl } from './assets'
 export type Look = { wear: number; dirt: number; wet: number; gloss: number; texScale: number; lod: number }
 export type MatKind =
   | 'paint' | 'galv' | 'steel' | 'plastic' | 'rubber' | 'rope' | 'wood' | 'planks' | 'concrete' | 'sand' | 'ground'
-  | 'granite' | 'plaster' | 'asphalt' | 'rooftile' | 'paving' | 'bark' | 'rust' | 'glass' | 'light' | 'water' | 'fabric' | 'flat'
+  | 'granite' | 'plaster' | 'asphalt' | 'rooftile' | 'paving' | 'bark' | 'rust' | 'glass' | 'light' | 'water' | 'fabric' | 'flat' | 'carpaint'
 
 const photo: Partial<Record<MatKind, [string, number, number]>> = {
   // tür: [dosya, karo boyu (m), metalik]
@@ -250,6 +250,11 @@ export function material(kind: MatKind, color: string, look: Look): THREE.MeshSt
     return new THREE.MeshPhysicalMaterial({
       name: 'cam', color, roughness: 0.04 + look.dirt * 0.18, metalness: 0, transparent: true, opacity: 0.24 + look.dirt * 0.2,
       envMapIntensity: 1.6, clearcoat: 1, clearcoatRoughness: 0.03, side: THREE.DoubleSide, depthWrite: false, vertexColors: true,
+    })
+  if (kind === 'carpaint')
+    return new THREE.MeshPhysicalMaterial({
+      name: 'arac_boyasi', color, roughness: Math.max(0.08, (0.42 + look.dirt * 0.2) * look.gloss * (1 - wet * 0.6)), metalness: 0.12,
+      clearcoat: 1 - look.wear * 0.5, clearcoatRoughness: 0.06 + look.wear * 0.2, envMapIntensity: 1.1, vertexColors: true,
     })
   if (kind === 'water')
     return new THREE.MeshPhysicalMaterial({ name: 'su', color, roughness: 0.03, transparent: true, opacity: 0.78, clearcoat: 1, envMapIntensity: 1.5, vertexColors: true })
