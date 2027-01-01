@@ -45,7 +45,16 @@ npm run dev        # geliştirme sunucusu
 - `qa.mjs` + `sheet.mjs` sabit kamera görüntüleri, `compare.sh` eski / yeni karşılaştırması.
 - `metrics.mjs` üçgen, çizim, süre; GLB doğrulama ve yeniden içe aktarma. Sonuç: `qa/olcum.csv`.
 
+## Ölçüm (`qa/olcum.csv`)
+
+77 assetin varsayılan halleri toplamı: LOD0 3,82 milyon, LOD1 1,05 milyon, LOD2 0,32 milyon üçgen. En ağır model apartman (LOD0 426.602). GLB aktarımı 9 örnek modelde denendi (P01-01, 02, 03, 04, 11, P03-01, P08-01, P10-07, P12-01): glTF doğrulayıcıda hata yok, yeniden içe aktarma başarılı. Kalan modellerin GLB'si ayrıca doğrulanmadı. Örnek LOD0+1+2 dosyaları 2–34 MB.
+
+Karşılaştırma görselleri `qa/` altındadır. Bazı paket görselleri sonraki küçük düzeltmelerden (ahşap tonu, file kalınlığı) önce çekildi.
+
 ## Açık işler ve sınırlar
+
+- Apartman, metrobüs ve çok kuleli oyun grubu LOD0'da 300–430 bin üçgen ve çok sayıda çizim çağrısı üretir; oyun motoru için ayrıca sadeleştirme ve birleştirme gerekir.
+- Ağaç yaprak demetleri uzaktan dolgun, çok yakından kart yapısı belli olur.
 
 - Gerçek cihazda FPS ölçülmedi. Ölçümler ve görüntüler yazılım tabanlı (SwiftShader) başsız Chromium'dandır.
 - Hiçbir oyun motorunda (Unreal, Unity) içe aktarma testi yapılmadı.

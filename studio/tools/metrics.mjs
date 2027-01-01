@@ -27,9 +27,10 @@ const done = new Set(fs.existsSync(out) ? fs.readFileSync(out, 'utf8').split('\n
 const ids = all.filter((id) => !done.has(id))
 if (!done.size) fs.writeFileSync(out, 'kimlik;ad;lod0_ucgen;lod1_ucgen;lod2_ucgen;lod0_cizim;carpisma;lod0_uretim_ms;glb_lod012_MB;gltf_hata;yeniden_ice_aktarma\n')
 const start = Date.now()
+let count = 0
 for (const id of ids) {
   if (Date.now() - start > Number(process.env.LIMIT || 480) * 1000) break
-  await open()
+  if (count++ % 8 === 0 || glb.split(',').includes(id)) await open()
   try {
     const m = await page.evaluate(async ([id, wantGlb]) => {
       const { viewer, assets } = window.__studio
@@ -47,7 +48,7 @@ for (const id of ids) {
       if (errors) console.log(id, report.issues.messages.filter((x) => x.severity === 0).slice(0, 3).map((x) => x.code + ' ' + x.pointer).join(' | '))
     }
     fs.appendFileSync(out, [id, m.title, ...m.tris, m.calls, m.colliders, m.ms, m.mb ?? '', errors, m.meshes ? `tamam (${m.meshes} mesh)` : ''].join(';') + '\n')
-  } catch (e) { fs.appendFileSync(out, `${id};HATA ${e.message.split('\n')[0].slice(0, 160)}\n`) }
+  } catch (e) { count = 0; fs.appendFileSync(out, `${id};HATA ${e.message.split('\n')[0].slice(0, 160)}\n`) }
 }
 console.log('kalan', all.length - fs.readFileSync(out, 'utf8').trim().split('\n').length + 1)
 await browser.close()
