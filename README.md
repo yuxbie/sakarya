@@ -6,7 +6,17 @@ Adapazarı merkezinden başlayarak Sakarya’yı oyunlarda kullanılabilecek ger
 
 ![Sakarya metrobüsü](metrobus/on.png)
 
-## Yerel kurulum
+## Yeni 3D atölye (studio)
+
+77 asset: yeniden üretilen P01 ve metrobüs, çocuk parkı, mesire, açık hava sporu, ağaçlar ve CC0 taranmış modeller. Ayrıntılar: [studio/README.md](studio/README.md).
+
+```sh
+cd studio && npm ci && npm run build
+```
+
+![Metrobüs yeniden üretimi](studio/qa/P08-01.jpg)
+
+## Yerel kurulum (önceki sürüm)
 
 Node.js 24 ve npm ile depo kökünde çalıştırın.
 

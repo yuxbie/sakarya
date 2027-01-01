@@ -217,7 +217,7 @@ export class Builder {
     if (o.closed) path.push(path[0].clone())
     // uzun düz parçaları böl (gölge pişirme çözünürlüğü)
     const dense: THREE.Vector3[] = [path[0]]
-    const step = [0.16, 0.7, 4][this.lod]
+    const step = [0.34, 0.8, 4][this.lod]
     for (let i = 1; i < path.length; i++) {
       const a = path[i - 1], b = path[i], d = a.distanceTo(b)
       if (d < 1e-5) continue

@@ -314,7 +314,6 @@ export const P01: AssetDef[] = [
         for (let r = 0; r < rows; r++) {
           const s0 = a.clone().lerp(e, r / rows), s1 = c.clone().lerp(f, r / rows)
           b.tube(tile, [s0.add(V(0, 0.035, 0)).toArray() as V3, s1.add(V(0, 0.035, 0)).toArray() as V3], 0.022, { bend: 0, sides: 6 })
-          if (b.lod === 0) { const n = Math.round(s0.distanceTo(s1) / 0.22); for (let k = 1; k < n; k++) { const q0 = s0.clone().lerp(s1, (k + (r % 2) * 0.5) / n), q1 = q0.clone().lerp(a.clone().lerp(e, (r + 1) / rows).lerp(c.clone().lerp(f, (r + 1) / rows), (k + (r % 2) * 0.5) / n), 0.85); b.tube(tile, [q0.toArray() as V3, q1.toArray() as V3], 0.016, { bend: 0, sides: 5, caps: false }) } }
         }
       }
     }

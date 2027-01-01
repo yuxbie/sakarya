@@ -76,6 +76,9 @@ export async function buildAsset(def: AssetDef, values: Values, lod: number): Pr
       mat.alphaTest = 0.4
       mat.side = THREE.DoubleSide
     }
+    // GLB aktarımında PNG şişmesin; alfa kesmeli renk dokusu PNG kalır
+    for (const t of [mat.map, mat.normalMap, mat.roughnessMap, mat.aoMap]) if (t && !(t === mat.map && mat.alphaTest > 0)) t.userData.mimeType = 'image/jpeg'
+    mat.color.r = Math.min(1, mat.color.r); mat.color.g = Math.min(1, mat.color.g); mat.color.b = Math.min(1, mat.color.b)
     m.material = mat
     m.castShadow = m.receiveShadow = true
   })
@@ -182,6 +185,7 @@ export function createViewer(host: HTMLElement, onStats: (s: Stats) => void) {
     sun.intensity = l === 'aksam' ? 3.2 : l === 'yagmur' ? 0.9 : l === 'studyo' ? 2 : 3
     renderer.toneMappingExposure = l === 'aksam' ? 0.9 : 1
     placeSun()
+    invalidate()
     if (l === 'studyo') {
       scene.environment = room
       scene.background = new THREE.Color('#3a3c40')
@@ -196,6 +200,7 @@ export function createViewer(host: HTMLElement, onStats: (s: Stats) => void) {
       scene.backgroundBlurriness = 0.04
       scene.environmentIntensity = l === 'yagmur' ? 0.75 : l === 'aksam' ? 0.7 : 0.9
       scene.backgroundIntensity = l === 'yagmur' ? 0.55 : 1
+      invalidate()
     } catch {
       scene.environment = room
       scene.background = new THREE.Color('#9db4c9')
@@ -226,12 +231,14 @@ export function createViewer(host: HTMLElement, onStats: (s: Stats) => void) {
   composer.addPass(new OutputPass())
   let ao = true
 
+  let dirty = 4
   function resize() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1
     renderer.setSize(w, h)
     composer.setSize(w, h)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
+    dirty = 4
   }
   const ro = new ResizeObserver(resize)
   ro.observe(host)
@@ -277,6 +284,7 @@ export function createViewer(host: HTMLElement, onStats: (s: Stats) => void) {
     focus = box.getBoundingSphere(new THREE.Sphere())
     human.position.set(box.max.x + 0.55, 0, Math.min(box.max.z, 1))
     placeSun()
+    invalidate(true)
   }
 
   function applyWire() {
@@ -311,38 +319,42 @@ export function createViewer(host: HTMLElement, onStats: (s: Stats) => void) {
     controls.update()
   }
 
-  let raf = 0, last = performance.now(), frames = 0, acc = 0, time = 0
+  // yalnız bir şey değişince çizilir: pil ve zayıf cihaz için
+  let raf = 0, last = performance.now(), time = 0, drawMs = 0, statsDue = false
   function render() {
     if (ao && !wire) composer.render()
     else renderer.render(scene, camera)
   }
+  const moving = () => { let n = false; content.traverse((o) => { const a = o.userData.anim; if (a && (a.amp === undefined ? a.speed : a.amp)) n = true }); return n }
   function tick(now: number) {
     raf = requestAnimationFrame(tick)
     const dt = Math.min(0.05, (now - last) / 1000)
-    acc += now - last
     last = now
-    if (animate) time += dt
+    const changed = controls.update()
+    if (lodMode === 'auto' && current && lodFor() !== shownLod) { shownLod = lodFor(); rebuild() }
+    const play = animate && moving()
+    if (!changed && !play && dirty <= 0) return
+    dirty--
+    if (play) time += dt
     content.traverse((o) => {
       const a = o.userData.anim
       if (!a) return
       if (a.amp === undefined) o.rotation[a.axis as 'y'] = time * a.speed
       else o.rotation[a.axis as 'x'] = animate ? Math.sin(time * a.speed + (a.phase ?? 0)) * a.amp : 0
     })
-    controls.update()
-    if (lodMode === 'auto' && current && lodFor() !== shownLod) { shownLod = lodFor(); rebuild() }
-    renderer.info.autoReset = false
-    renderer.info.reset()
+    const t0 = performance.now()
     render()
-    if (++frames >= 20) {
+    drawMs = drawMs ? drawMs * 0.8 + (performance.now() - t0) * 0.2 : performance.now() - t0
+    if (statsDue) {
+      statsDue = false
       const size = new THREE.Box3().setFromObject(content).getSize(new THREE.Vector3())
       const mats = new Set<THREE.Material>()
       let meshes = 0
       content.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { meshes++; mats.add(m.material as THREE.Material) } })
-      onStats({ triangles: countTriangles(content), calls: meshes, materials: mats.size, frameMs: acc / frames, buildMs, size: [size.x, size.y, size.z], lod: shownLod, colliders: colliders.length })
-      frames = 0
-      acc = 0
+      onStats({ triangles: countTriangles(content), calls: meshes, materials: mats.size, frameMs: drawMs, buildMs, size: [size.x, size.y, size.z], lod: shownLod, colliders: colliders.length })
     }
   }
+  const invalidate = (stats = false) => { dirty = Math.max(dirty, 4); if (stats) statsDue = true }
   raf = requestAnimationFrame(tick)
   setLight('gunduz')
 
@@ -419,11 +431,11 @@ export function createViewer(host: HTMLElement, onStats: (s: Stats) => void) {
     },
     setLight,
     setLod(v: number | 'auto') { lodMode = v; return rebuild() },
-    setWire(v: boolean) { wire = v; applyWire() },
-    setAnimate(v: boolean) { animate = v },
-    setColliders(v: boolean) { showCol = v; drawColliders() },
-    setHuman(v: boolean) { human.visible = v },
-    setAO(v: boolean) { ao = v },
+    setWire(v: boolean) { wire = v; applyWire(); invalidate() },
+    setAnimate(v: boolean) { animate = v; invalidate() },
+    setColliders(v: boolean) { showCol = v; drawColliders(); invalidate() },
+    setHuman(v: boolean) { human.visible = v; invalidate() },
+    setAO(v: boolean) { ao = v; invalidate() },
     frame: frameView,
     render,
     exportGLB,

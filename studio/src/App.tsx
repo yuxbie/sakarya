@@ -51,7 +51,7 @@ export default function App() {
   const [pack, setPack] = useState('')
   const [light, setLight] = useState<Light>('gunduz')
   const [lod, setLod] = useState<number | 'auto'>(0)
-  const [flags, setFlags] = useState({ wire: false, col: false, human: false, anim: true, ao: true })
+  const [flags, setFlags] = useState({ wire: false, col: false, human: false, anim: false, ao: true })
   const [stats, setStats] = useState<Stats | null>(null)
   const [busy, setBusy] = useState('Dokular yükleniyor…')
   const [panel, setPanel] = useState<'list' | 'settings' | null>(null)
@@ -177,7 +177,7 @@ export default function App() {
             <div className="pointer-events-none absolute bottom-2 left-2 rounded-lg bg-black/65 px-3 py-2 text-[11px] leading-5 tabular-nums text-white/85 backdrop-blur">
               <div><b className="text-emerald-300">LOD{stats.lod}</b> · {stats.triangles.toLocaleString('tr')} üçgen · {stats.calls} çizim · {stats.materials} malzeme</div>
               <div>{stats.size.map((s) => s.toFixed(2)).join(' × ')} m · {stats.colliders} çarpışma kutusu</div>
-              <div>{stats.frameMs.toFixed(1)} ms/kare (bu cihaz) · üretim {Math.round(stats.buildMs)} ms</div>
+              <div>çizim {stats.frameMs.toFixed(1)} ms (CPU, bu cihaz) · üretim {Math.round(stats.buildMs)} ms</div>
             </div>
           )}
         </section>
