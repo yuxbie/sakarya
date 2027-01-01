@@ -154,23 +154,23 @@ P09-16;Malzeme ve yüzey;akıntı izi;Planlandı;;;
 P09-17;Malzeme ve yüzey;lastik izi;Planlandı;;;
 P09-18;Malzeme ve yüzey;duvar kiri;Planlandı;;;
 P09-19;Malzeme ve yüzey;çatlak çıkartması;Planlandı;;;
-P10-01;Çocuk oyun parkı;tekli salıncak;Planlandı;;;
-P10-02;Çocuk oyun parkı;çiftli salıncak;Planlandı;;;
-P10-03;Çocuk oyun parkı;bebek salıncağı;Planlandı;;;
-P10-04;Çocuk oyun parkı;düz kaydırak;Planlandı;;;
-P10-05;Çocuk oyun parkı;spiral kaydırak;Planlandı;;;
-P10-06;Çocuk oyun parkı;tünel kaydırak;Planlandı;;;
-P10-07;Çocuk oyun parkı;çok kuleli oyun grubu;Planlandı;;;
-P10-08;Çocuk oyun parkı;tahterevalli;Planlandı;;;
-P10-09;Çocuk oyun parkı;yaylı oyuncak;Planlandı;;;
-P10-10;Çocuk oyun parkı;döner platform;Planlandı;;;
-P10-11;Çocuk oyun parkı;tırmanma ağı;Planlandı;;;
-P10-12;Çocuk oyun parkı;tırmanma duvarı;Planlandı;;;
-P10-13;Çocuk oyun parkı;ahşap macera parkuru;Planlandı;;;
-P10-14;Çocuk oyun parkı;kum havuzu;Planlandı;;;
-P10-15;Çocuk oyun parkı;kauçuk zemin;Planlandı;;;
-P10-16;Çocuk oyun parkı;park çiti;Planlandı;;;
-P10-17;Çocuk oyun parkı;kurallar panosu;Planlandı;;;
+P10-01;Çocuk oyun parkı;tekli salıncak;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-02;Çocuk oyun parkı;çiftli salıncak;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-03;Çocuk oyun parkı;bebek salıncağı;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-04;Çocuk oyun parkı;düz kaydırak;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-05;Çocuk oyun parkı;spiral kaydırak;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-06;Çocuk oyun parkı;tünel kaydırak;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-07;Çocuk oyun parkı;çok kuleli oyun grubu;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-08;Çocuk oyun parkı;tahterevalli;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-09;Çocuk oyun parkı;yaylı oyuncak;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-10;Çocuk oyun parkı;döner platform;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-11;Çocuk oyun parkı;tırmanma ağı;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-12;Çocuk oyun parkı;tırmanma duvarı;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-13;Çocuk oyun parkı;ahşap macera parkuru;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-14;Çocuk oyun parkı;kum havuzu;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-15;Çocuk oyun parkı;kauçuk zemin;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-16;Çocuk oyun parkı;park çiti;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P10-17;Çocuk oyun parkı;kurallar panosu;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
 P11-01;Açık hava sporu;belediye spor aletleri;Planlandı;;;
 P11-02;Açık hava sporu;barfiks;Planlandı;;;
 P11-03;Açık hava sporu;paralel bar;Planlandı;;;
