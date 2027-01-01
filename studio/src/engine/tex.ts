@@ -16,7 +16,7 @@ const photo: Partial<Record<MatKind, [string, number, number]>> = {
 }
 
 // karanlık taranmış dokular için doğrusal parlaklık kazancı
-const GAIN: Partial<Record<MatKind, number>> = { wood: 2.1, planks: 1.5, granite: 1.7, rooftile: 1.25, bark: 1.4, plaster: 1.75 }
+const GAIN: Partial<Record<MatKind, number>> = { wood: 2.1, planks: 1.5, granite: 1.7, rooftile: 1.25, bark: 1.4 }
 
 const images = new Map<string, HTMLImageElement>()
 export async function preloadPhotos() {
@@ -111,11 +111,13 @@ function canvasTex(size: number, data: Uint8ClampedArray<ArrayBuffer>, srgb: boo
   if (srgb) t.colorSpace = THREE.SRGBColorSpace
   return t
 }
-function imageTex(img: HTMLImageElement, max: number, srgb: boolean) {
+function imageTex(img: HTMLImageElement, max: number, srgb: boolean, filter = 'none') {
   const size = Math.min(max, img.width)
   const c = document.createElement('canvas')
   c.width = c.height = size
-  c.getContext('2d')!.drawImage(img, 0, 0, size, size)
+  const ctx = c.getContext('2d')!
+  ctx.filter = filter
+  ctx.drawImage(img, 0, 0, size, size)
   const t = new THREE.CanvasTexture(c)
   if (srgb) t.colorSpace = THREE.SRGBColorSpace
   return t
@@ -219,7 +221,8 @@ function maps(kind: MatKind, color: string, look: Look): Maps {
   if (!m) {
     if (p)
       m = {
-        map: imageTex(images.get(p[0] + '_diff')!, size, true),
+        // sıva boyanacağı için renksizleştirilip açılır
+        map: imageTex(images.get(p[0] + '_diff')!, size, true, kind === 'plaster' ? 'grayscale(0.92) brightness(1.62)' : 'none'),
         normal: imageTex(images.get(p[0] + '_nor')!, size, false),
         arm: imageTex(images.get(p[0] + '_arm')!, size, false),
         tile: p[1],
@@ -267,6 +270,7 @@ export function material(kind: MatKind, color: string, look: Look): THREE.MeshSt
   const rep = 1 / (m.tile * look.texScale)
   for (const t of [mat.map!, mat.normalMap!, mat.aoMap!]) t.repeat.set(rep, rep)
   mat.roughness = Math.max(0.05, look.gloss * (1 - wet * 0.72))
+  if (kind === 'plaster') mat.aoMapIntensity = 0.35
   if (isPhoto) { mat.metalness = photo[kind]![2]; mat.color.multiplyScalar(GAIN[kind] ?? 1) }
   mat.color.multiplyScalar(1 - wet * (kind === 'sand' || kind === 'concrete' || kind === 'ground' || kind === 'rubber' ? 0.42 : 0.18))
   if (look.lod === 2) {

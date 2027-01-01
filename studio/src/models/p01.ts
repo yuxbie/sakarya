@@ -326,7 +326,6 @@ export const P01: AssetDef[] = [
     b.col([W, H - G, D], [0, (H + G) / 2, -D / 2]); b.col([W, G, D - 1.5], [0, G / 2, -D / 2 - 0.75]); b.col([W, rise, D * 0.6], [0, H + rise / 2, -D / 2])
   }),
 
-  { kind: 'scan', id: 'P01-04', pack: PACK, title: 'Geniş yapraklı ağaç', scan: 'tree_small_02' },
 
   proc('P01-05', PACK, 'LED sokak direği', [R('height', 'Yükseklik', 5.5, 3.5, 10), R('arm', 'Kol uzunluğu', 0.9, 0.4, 2), R('arms', 'Kol sayısı', 1, 1, 2, 1), Bo('lit', 'Işık açık'), Bo('banner', 'Bayrak flaması', false), C('frame', 'Gövde boyası', '#3a4247')], (b, p) => {
     const H = p.n('height'), a = p.n('arm'), m = castIron(p.c('frame'))

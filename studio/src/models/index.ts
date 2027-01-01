@@ -5,8 +5,9 @@ import { P10 } from './p10'
 import { P11 } from './p11'
 import { P12 } from './p12'
 import { SCANS } from './scans'
+import { TREES } from './trees'
 
-export const ASSETS: AssetDef[] = [...P01, ...P10, ...P11, ...P12, ...SCANS]
+export const ASSETS: AssetDef[] = [...P01, ...P10, ...P11, ...P12, ...SCANS, ...TREES].sort((a, b) => a.id.localeCompare(b.id))
 export const byId = (id: string) => ASSETS.find((a) => a.id === id)!
 
 const item = (id: string, x: number, z: number, rot = 0, values?: SceneItem['values']): SceneItem => ({ def: byId(id), at: [x, 0, z], rot, values })

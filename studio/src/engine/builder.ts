@@ -5,6 +5,62 @@ import { material, type Look, type MatKind } from './tex'
 import { bakeShading } from './shading'
 
 export type V3 = [number, number, number]
+export type LeafShape = 'plane' | 'linden' | 'maple' | 'needle' | 'scale'
+
+const leafTex = new Map<string, THREE.CanvasTexture>()
+/** Bir sürgün üzerindeki yaprak demeti (alfa dokusu) */
+function leafTexture(shape: LeafShape) {
+  let t = leafTex.get(shape)
+  if (t) return t
+  const c = document.createElement('canvas')
+  c.width = c.height = 512
+  const x = c.getContext('2d')!
+  const r = rng(shape.length * 977 + shape.charCodeAt(0))
+  const green = (k: number) => `rgb(${150 * k},${205 * k},${120 * k})`
+  x.lineCap = 'round'
+  const twig = (ax: number, ay: number, bx: number, by: number, w: number) => { x.strokeStyle = '#6a5a38'; x.lineWidth = w; x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.stroke() }
+  if (shape === 'needle' || shape === 'scale') {
+    for (let s = 0; s < 11; s++) {
+      const ex = 60 + r() * 390, ey = 50 + r() * 390
+      twig(256, 270, ex, ey, 5)
+      for (let i = 0; i < 60; i++) {
+        const u = 0.15 + r() * 0.85, px = 256 + (ex - 256) * u, py = 270 + (ey - 270) * u
+        const a = Math.atan2(ey - 270, ex - 256) + (r() - 0.5) * (shape === 'needle' ? 2.4 : 1.2)
+        const len = shape === 'needle' ? 26 + r() * 30 : 10 + r() * 14
+        x.strokeStyle = green(0.6 + r() * 0.5); x.lineWidth = shape === 'needle' ? 3.5 : 11
+        x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * len, py + Math.sin(a) * len); x.stroke()
+      }
+    }
+  } else {
+    for (let i = 0; i < 34; i++) {
+      const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 190
+      const px = 256 + Math.cos(a) * d, py = 256 + Math.sin(a) * d
+      twig(256, 262, px, py, 3)
+      const s = 36 + r() * 26
+      x.save(); x.translate(px, py); x.rotate(a + Math.PI / 2 + (r() - 0.5)); x.scale(0.75 + r() * 0.25, 1)
+      const k = 0.62 + r() * 0.48
+      x.fillStyle = green(k)
+      x.beginPath()
+      if (shape === 'linden') {
+        x.moveTo(0, s * 0.7); x.bezierCurveTo(-s * 1.1, s * 0.4, -s * 0.7, -s * 0.8, 0, -s); x.bezierCurveTo(s * 0.7, -s * 0.8, s * 1.1, s * 0.4, 0, s * 0.7)
+      } else {
+        const lobes = shape === 'plane' ? [1.05, 0.5, 0.95, 0.5, 0.8, 0.3, 0.8, 0.5, 0.95, 0.5] : [1.15, 0.35, 1, 0.3, 0.75, 0.2, 0.75, 0.3, 1, 0.35]
+        lobes.forEach((q, j) => { const b = -Math.PI / 2 + (j * Math.PI) / 5; const px2 = Math.cos(b) * s * q, py2 = Math.sin(b) * s * q; j ? x.lineTo(px2, py2) : x.moveTo(px2, py2) })
+      }
+      x.fill()
+      x.strokeStyle = green(k * 1.22); x.lineWidth = 2
+      x.beginPath(); x.moveTo(0, s * 0.7); x.lineTo(0, -s * 0.85)
+      for (const q of [-1, 1]) { x.moveTo(0, s * 0.15); x.lineTo(q * s * 0.6, -s * 0.25) }
+      x.stroke()
+      x.restore()
+    }
+  }
+  t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 4
+  leafTex.set(shape, t)
+  return t
+}
 export type M = [MatKind, string] // [malzeme türü, renk]
 export type Anim = { axis: 'x' | 'y' | 'z'; amp?: number; speed: number; phase?: number }
 
@@ -369,6 +425,9 @@ export class Builder {
     this.nets.push({ pts, cell: o.cell ?? 0.1, color: o.color ?? '#e8e8e4', wire: o.wire ?? 0.005, diamond: o.diamond ?? false })
   }
 
+  leaves: { shape: LeafShape; m: THREE.Matrix4; c: THREE.Color }[] = []
+  leaf(shape: LeafShape, m: THREE.Matrix4, c: THREE.Color) { this.leaves.push({ shape, m, c }) }
+
   col(size: V3, at: V3, rot: V3 = [0, 0, 0]) {
     this.colliders.push({ s: size, p: at, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)) })
   }
@@ -425,6 +484,31 @@ export class Builder {
       this.links.forEach((l, i) => inst.setMatrixAt(i, l.m))
       inst.name = 'zincirler'
       inst.castShadow = true
+      group.add(inst)
+    }
+    for (const shape of new Set(this.leaves.map((l) => l.shape))) {
+      const list = this.leaves.filter((l) => l.shape === shape)
+      // iki kavisli, çapraz kart: her açıdan hacim
+      const cards = [0, 1].map((i) => {
+        const g = new THREE.PlaneGeometry(1, 1, 2, 2)
+        const p = g.attributes.position
+        for (let k = 0; k < p.count; k++) p.setZ(k, -(p.getX(k) ** 2 + p.getY(k) ** 2) * 0.45)
+        g.computeVertexNormals()
+        g.rotateX(i ? -Math.PI / 2 : 0.25)
+        return g
+      })
+      const geo = mergeGeometries(cards)!
+      // rüzgâr maskesi: merkez 0, uç 1
+      const p = geo.attributes.position
+      geo.setAttribute('_wind', new THREE.Float32BufferAttribute(Array.from({ length: p.count }, (_, k) => Math.min(1, Math.hypot(p.getX(k), p.getY(k), p.getZ(k)) * 1.6)), 1))
+      const map = leafTexture(shape)
+      const mat = new THREE.MeshStandardMaterial({ name: 'yaprak_' + shape, map, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.62 * (1 - look.wet * 0.5), emissive: '#1d2c0c', emissiveMap: map, emissiveIntensity: 0.7 })
+      const inst = new THREE.InstancedMesh(geo, mat, list.length)
+      list.forEach((l, i) => { inst.setMatrixAt(i, l.m); inst.setColorAt(i, l.c.clone().multiplyScalar(1.25 * (1 - look.wet * 0.15)).lerp(new THREE.Color('#9a8a60'), look.dirt * 0.14)) })
+      inst.name = 'yapraklar'
+      inst.castShadow = true
+      inst.receiveShadow = true
+      inst.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: 0.42 })
       group.add(inst)
     }
     for (const net of this.nets) {

@@ -2,7 +2,7 @@ kimlik;paket;öğe;durum;kaynak;çıktı;kontrol
 P01-01;Mevcut atölye;halka · halka bank;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
 P01-02;Mevcut atölye;yol · cadde kesiti;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
 P01-03;Mevcut atölye;blok · apartman ve dükkân;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
-P01-04;Mevcut atölye;agac · geniş yapraklı ağaç;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-04;Mevcut atölye;agac · geniş yapraklı ağaç;Yenilendi;studio;studio/src/models/trees.ts;Parametrik geniş yapraklı ağaç; eski/yeni karşılaştırıldı; LOD0/1/2; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
 P01-05;Mevcut atölye;aydinlatma · LED direk;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
 P01-06;Mevcut atölye;izgara · drenaj ızgarası;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
 P01-07;Mevcut atölye;doseme · kesme taş;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
@@ -93,13 +93,13 @@ P05-18;Kent mobilyaları;belediye bayrağı;Planlandı;;;
 P05-19;Kent mobilyaları;meydan saati;Planlandı;;;
 P05-20;Kent mobilyaları;telefon kulübesi;Planlandı;;;
 P05-21;Kent mobilyaları;taksi durağı;Planlandı;;;
-P06-01;Bitki örtüsü;çınar;Planlandı;;;
-P06-02;Bitki örtüsü;ıhlamur;Planlandı;;;
-P06-03;Bitki örtüsü;akçaağaç;Planlandı;;;
-P06-04;Bitki örtüsü;kavak;Planlandı;;;
-P06-05;Bitki örtüsü;sedir;Planlandı;;;
-P06-06;Bitki örtüsü;çam;Planlandı;;;
-P06-07;Bitki örtüsü;servi;Planlandı;;;
+P06-01;Bitki örtüsü;çınar;Üretildi;studio;studio/src/models/trees.ts;Parametrik; LOD0/1/2, yaprak instancing, _WIND özniteliği; tür görünüşü oyun amaçlı yorum, botanik doğrulama yok
+P06-02;Bitki örtüsü;ıhlamur;Üretildi;studio;studio/src/models/trees.ts;Parametrik; LOD0/1/2, yaprak instancing, _WIND özniteliği; tür görünüşü oyun amaçlı yorum, botanik doğrulama yok
+P06-03;Bitki örtüsü;akçaağaç;Üretildi;studio;studio/src/models/trees.ts;Parametrik; LOD0/1/2, yaprak instancing, _WIND özniteliği; tür görünüşü oyun amaçlı yorum, botanik doğrulama yok
+P06-04;Bitki örtüsü;kavak;Üretildi;studio;studio/src/models/trees.ts;Parametrik; LOD0/1/2, yaprak instancing, _WIND özniteliği; tür görünüşü oyun amaçlı yorum, botanik doğrulama yok
+P06-05;Bitki örtüsü;sedir;Üretildi;studio;studio/src/models/trees.ts;Parametrik; LOD0/1/2, yaprak instancing, _WIND özniteliği; tür görünüşü oyun amaçlı yorum, botanik doğrulama yok
+P06-06;Bitki örtüsü;çam;Üretildi;studio;studio/src/models/trees.ts;Parametrik; LOD0/1/2, yaprak instancing, _WIND özniteliği; tür görünüşü oyun amaçlı yorum, botanik doğrulama yok
+P06-07;Bitki örtüsü;servi;Üretildi;studio;studio/src/models/trees.ts;Parametrik; LOD0/1/2, yaprak instancing, _WIND özniteliği; tür görünüşü oyun amaçlı yorum, botanik doğrulama yok
 P06-08;Bitki örtüsü;manolya;Planlandı;;;
 P06-09;Bitki örtüsü;süs eriği;Planlandı;;;
 P06-10;Bitki örtüsü;şimşir;Planlandı;;;
