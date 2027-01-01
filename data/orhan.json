@@ -1,0 +1,34 @@
+{
+  "osm": "way/155248585",
+  "name": "Orhan Camii",
+  "status": "Özel model • ölçüm bekliyor",
+  "elevation": null,
+  "eaves": null,
+  "ridge": null,
+  "minaret": null,
+  "references": [
+    {
+      "source": "Google Street View",
+      "date": "2018-06",
+      "files": [
+        "Ekran görüntüsü 2027-01-01 140749.png",
+        "Ekran görüntüsü 2027-01-01 140724.png",
+        "Ekran görüntüsü 2027-01-01 140710.png",
+        "Ekran görüntüsü 2027-01-01 140658.png",
+        "Ekran görüntüsü 2027-01-01 140651.png"
+      ],
+      "use": "2018 görsel karşılaştırma notları. Ölçüm, geometri ve doku aktarımı yok. Güncel durum bilinmiyor.",
+      "notes": ["140749 • Zemin şeritleri ve drenaj", "140724 • Ağaç çevresi oturma elemanları", "140710 • Şadırvanın kısmi görünümü", "140658 • Saçak ve giriş ilişkisi", "140651 • Pencere dizisi ve üst açıklıklar"]
+    },
+    {"source":"MEB • Çatı ve minare","url":"https://okuldisiogrenme.eba.gov.tr/mekan-detay/orhan-camii-2180","note":"Ahşap çatı, kiremit örtü ve tek minare belirtilmiş. Kot yok."},
+    {"source":"A. Savin • Dış görünüm","date":"2021-10-23","url":"https://commons.wikimedia.org/wiki/File:TR_Sakarya_asv2021-10_img14_Orhan_Mosque.jpg","note":"Free Art License. Fotoğraf künyesi kontrol edildi, ölçü alınmadı."},
+    {"source":"SBB • Meydan düzenlemesi","url":"https://sakarya.bel.tr/a/Haber/orhan-cami-meydanina-yeni-duzenleme/15923","note":"İşletmelerin alanları sınırlandırılmış. Sabit mobilyaların değiştiğini kanıtlamaz."},
+    {"source":"Yeni Sakarya • Şadırvan","url":"https://www.yenisakarya.com/bu-goruntu-yakismiyor-orhan-camii-sadirvani-ne-zaman-yenilenecek","note":"Haber özetinde oturakların yıpranması geçiyor. Onarım durumu belirsiz."}
+  ],
+  "needs": [
+    "Ölçekli plan ve kesit",
+    "Saçak, mahya ve minare kotları",
+    "Tüm cephelerin güncel izinli çekimleri",
+    "Şadırvan ve avlu ölçüleri"
+  ]
+}

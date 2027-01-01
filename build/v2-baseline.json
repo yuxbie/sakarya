@@ -1,0 +1,86 @@
+{
+  "halka": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 8049056,
+    "maps": 6,
+    "triangles": 57240
+  },
+  "yol": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 10472764,
+    "maps": 15,
+    "triangles": 24764
+  },
+  "blok": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 11876596,
+    "maps": 15,
+    "triangles": 52162
+  },
+  "agac": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 14985940,
+    "maps": 6,
+    "triangles": 140624
+  },
+  "aydinlatma": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 2799100,
+    "maps": 6,
+    "triangles": 9280
+  },
+  "izgara": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 1101924,
+    "maps": 3,
+    "triangles": 3160
+  },
+  "doseme": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 4849740,
+    "maps": 6,
+    "triangles": 6588
+  },
+  "baba": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 2689564,
+    "maps": 6,
+    "triangles": 8992
+  },
+  "saksi": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 9598300,
+    "maps": 12,
+    "triangles": 20800
+  },
+  "parmaklik": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 3112444,
+    "maps": 6,
+    "triangles": 8464
+  },
+  "durak": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 4436396,
+    "maps": 9,
+    "triangles": 9204
+  },
+  "merkez-plan": {
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 101604,
+    "maps": 0,
+    "triangles": 0
+  }
+}

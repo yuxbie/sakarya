@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "scripts": {"build":"node scripts/build.mjs && node scripts/gallery.mjs"},
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "esbuild": "^0.25.10",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "three": "^0.180.0"
+  }
+}
+
+
