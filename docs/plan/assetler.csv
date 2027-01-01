@@ -171,37 +171,37 @@ P10-14;Çocuk oyun parkı;kum havuzu;Üretildi;studio;studio/src/models/p10.ts;L
 P10-15;Çocuk oyun parkı;kauçuk zemin;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
 P10-16;Çocuk oyun parkı;park çiti;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
 P10-17;Çocuk oyun parkı;kurallar panosu;Üretildi;studio;studio/src/models/p10.ts;LOD0/1/2, çarpışma, pivot, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
-P11-01;Açık hava sporu;belediye spor aletleri;Planlandı;;;
-P11-02;Açık hava sporu;barfiks;Planlandı;;;
-P11-03;Açık hava sporu;paralel bar;Planlandı;;;
-P11-04;Açık hava sporu;pota;Planlandı;;;
-P11-05;Açık hava sporu;futbol kalesi;Planlandı;;;
-P11-06;Açık hava sporu;voleybol filesi;Planlandı;;;
-P11-07;Açık hava sporu;tenis kortu;Planlandı;;;
-P11-08;Açık hava sporu;halı saha;Planlandı;;;
-P11-09;Açık hava sporu;tel örgü;Planlandı;;;
-P11-10;Açık hava sporu;tribün;Planlandı;;;
-P11-11;Açık hava sporu;projektör;Planlandı;;;
-P11-12;Açık hava sporu;koşu parkuru;Planlandı;;;
-P11-13;Açık hava sporu;masa tenisi;Planlandı;;;
-P12-01;Mesire ve park;kamelya;Planlandı;;;
-P12-02;Mesire ve park;pergola;Planlandı;;;
-P12-03;Mesire ve park;piknik masası;Planlandı;;;
-P12-04;Mesire ve park;ahşap köprü;Planlandı;;;
-P12-05;Mesire ve park;süs havuzu;Planlandı;;;
-P12-06;Mesire ve park;fıskiye;Planlandı;;;
-P12-07;Mesire ve park;yapay gölet;Planlandı;;;
-P12-08;Mesire ve park;dekoratif kaya;Planlandı;;;
-P12-09;Mesire ve park;ahşap çit;Planlandı;;;
-P12-10;Mesire ve park;kuş evi;Planlandı;;;
-P12-11;Mesire ve park;kedi evi;Planlandı;;;
-P12-12;Mesire ve park;köpek kulübesi;Planlandı;;;
-P12-13;Mesire ve park;mama kabı;Planlandı;;;
-P12-14;Mesire ve park;park giriş kemeri;Planlandı;;;
-P12-15;Mesire ve park;seyir terası;Planlandı;;;
-P12-16;Mesire ve park;sulama sistemi;Planlandı;;;
-P12-17;Mesire ve park;çiçek tarhı;Planlandı;;;
-P12-18;Mesire ve park;açık hava satranç masası;Planlandı;;;
+P11-01;Açık hava sporu;belediye spor aletleri;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-02;Açık hava sporu;barfiks;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-03;Açık hava sporu;paralel bar;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-04;Açık hava sporu;pota;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-05;Açık hava sporu;futbol kalesi;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-06;Açık hava sporu;voleybol filesi;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-07;Açık hava sporu;tenis kortu;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-08;Açık hava sporu;halı saha;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-09;Açık hava sporu;tel örgü;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-10;Açık hava sporu;tribün;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-11;Açık hava sporu;projektör;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-12;Açık hava sporu;koşu parkuru;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P11-13;Açık hava sporu;masa tenisi;Üretildi;studio;studio/src/models/p11.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-01;Mesire ve park;kamelya;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-02;Mesire ve park;pergola;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-03;Mesire ve park;piknik masası;Üretildi (hazır CC0 tarama);studio;studio/public/assets/scan;Poly Haven CC0; LOD0/1/2; ölçü taramadan, saha ölçüsü değil; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-04;Mesire ve park;ahşap köprü;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-05;Mesire ve park;süs havuzu;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-06;Mesire ve park;fıskiye;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-07;Mesire ve park;yapay gölet;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-08;Mesire ve park;dekoratif kaya;Üretildi (hazır CC0 tarama);studio;studio/public/assets/scan;Poly Haven CC0; LOD0/1/2; ölçü taramadan, saha ölçüsü değil; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-09;Mesire ve park;ahşap çit;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-10;Mesire ve park;kuş evi;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-11;Mesire ve park;kedi evi;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-12;Mesire ve park;köpek kulübesi;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-13;Mesire ve park;mama kabı;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-14;Mesire ve park;park giriş kemeri;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-15;Mesire ve park;seyir terası;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-16;Mesire ve park;sulama sistemi;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-17;Mesire ve park;çiçek tarhı;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
+P12-18;Mesire ve park;açık hava satranç masası;Üretildi;studio;studio/src/models/p12.ts;LOD0/1/2, çarpışma, GLB aktarımı; başsız Chromium görüntüsü. Motor içi test ve gerçek cihaz FPS yapılmadı
 P13-01;Okul;okul binası;Planlandı;;;
 P13-02;Okul;bahçe duvarı;Planlandı;;;
 P13-03;Okul;demir kapı;Planlandı;;;

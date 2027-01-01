@@ -24,9 +24,9 @@ export const mats = {
   fabric: (c: string): M => ['fabric', c],
   galv: ['galv', '#b9bec0'] as M,
   steel: ['steel', '#c6c9ca'] as M,
-  wood: ['wood', '#d9b48c'] as M,
-  darkwood: ['wood', '#8a5f3f'] as M,
-  planks: ['planks', '#e0c9a8'] as M,
+  wood: ['wood', '#fff1dc'] as M,
+  darkwood: ['wood', '#c49a74'] as M,
+  planks: ['planks', '#fff6e8'] as M,
   concrete: ['concrete', '#d6d2c8'] as M,
   granite: ['granite', '#d9d7d2'] as M,
   sand: ['sand', '#f3dcae'] as M,
@@ -359,6 +359,12 @@ export class Builder {
     this.signs.push({ lines, w, h, at, rot: o.rot ?? [0, 0, 0], bg: o.bg ?? '#f4f1e8', fg: o.fg ?? '#1c3a5e', glow: o.glow ?? 0 })
   }
 
+  /** File / tel örgü: dört köşe (sol-alt, sağ-alt, sağ-üst, sol-üst), alfa kesmeli gerçek göz ölçüsü */
+  nets: { pts: V3[]; cell: number; color: string; wire: number; diamond: boolean }[] = []
+  net(pts: [V3, V3, V3, V3], o: { cell?: number; color?: string; wire?: number; diamond?: boolean } = {}) {
+    this.nets.push({ pts, cell: o.cell ?? 0.1, color: o.color ?? '#e8e8e4', wire: o.wire ?? 0.005, diamond: o.diamond ?? false })
+  }
+
   col(size: V3, at: V3, rot: V3 = [0, 0, 0]) {
     this.colliders.push({ s: size, p: at, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)) })
   }
@@ -416,6 +422,34 @@ export class Builder {
       inst.name = 'zincirler'
       inst.castShadow = true
       group.add(inst)
+    }
+    for (const net of this.nets) {
+      const c = document.createElement('canvas')
+      c.width = c.height = 64
+      const x = c.getContext('2d')!
+      x.strokeStyle = net.color
+      // uzak LOD'da tel kaybolmasın diye kalınlaşır
+      x.lineWidth = Math.max(6, (net.wire / net.cell) * 64 * [1.5, 2, 2.6][this.lod])
+      x.beginPath()
+      if (net.diamond) { x.moveTo(0, 0); x.lineTo(64, 64); x.moveTo(64, 0); x.lineTo(0, 64) }
+      else x.strokeRect(0, 0, 64, 64)
+      x.stroke()
+      const t = new THREE.CanvasTexture(c)
+      t.wrapS = t.wrapT = THREE.RepeatWrapping
+      t.colorSpace = THREE.SRGBColorSpace
+      t.anisotropy = 8
+      const [a, b, cc, d] = net.pts.map(V)
+      const w = a.distanceTo(b) / net.cell, h = a.distanceTo(d) / net.cell
+      const g = new THREE.BufferGeometry()
+      g.setAttribute('position', new THREE.Float32BufferAttribute([a, b, cc, d].flatMap((v) => v.toArray()), 3))
+      g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, w, 0, w, h, 0, h], 2))
+      g.setIndex([0, 1, 2, 0, 2, 3])
+      g.computeVertexNormals()
+      const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ name: 'file', map: t, alphaTest: 0.18, side: THREE.DoubleSide, roughness: 0.6, metalness: 0.3 }))
+      mesh.name = 'file'
+      mesh.castShadow = true
+      mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.18 })
+      group.add(mesh)
     }
     for (const s of this.signs) {
       const c = document.createElement('canvas')

@@ -15,6 +15,9 @@ const photo: Partial<Record<MatKind, [string, number, number]>> = {
   rooftile: ['rooftile', 1.8, 0], paving: ['paving', 2.4, 0], bark: ['bark', 1, 0], rust: ['rust', 0.9, 0.35],
 }
 
+// karanlık taranmış dokular için doğrusal parlaklık kazancı
+const GAIN: Partial<Record<MatKind, number>> = { wood: 2.1, planks: 1.5, granite: 1.7, rooftile: 1.25, bark: 1.4 }
+
 const images = new Map<string, HTMLImageElement>()
 export async function preloadPhotos() {
   const names = [...new Set(Object.values(photo).map((p) => p![0]))]
@@ -264,7 +267,7 @@ export function material(kind: MatKind, color: string, look: Look): THREE.MeshSt
   const rep = 1 / (m.tile * look.texScale)
   for (const t of [mat.map!, mat.normalMap!, mat.aoMap!]) t.repeat.set(rep, rep)
   mat.roughness = Math.max(0.05, look.gloss * (1 - wet * 0.72))
-  if (isPhoto) mat.metalness = photo[kind]![2]
+  if (isPhoto) { mat.metalness = photo[kind]![2]; mat.color.multiplyScalar(GAIN[kind] ?? 1) }
   mat.color.multiplyScalar(1 - wet * (kind === 'sand' || kind === 'concrete' || kind === 'ground' || kind === 'rubber' ? 0.42 : 0.18))
   if (look.lod === 2) {
     mat.normalMap = null
