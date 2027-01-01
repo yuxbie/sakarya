@@ -36,11 +36,11 @@ export function lookOf(values: Values, lod: number): Look {
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const scanCache = new Map<string, Promise<THREE.Group>>()
-function loadScan(name: string, lod: number) {
-  const key = `${name}_LOD${lod}`
+function loadModel(def: Exclude<AssetDef, { kind: 'proc' }>, lod: number) {
+  const key = def.kind === 'glb' ? def.url : `scan/${def.scan}_LOD${lod}.glb`
   let p = scanCache.get(key)
   if (!p) {
-    p = assetUrl(`scan/${key}.glb`).then((u) => loader.loadAsync(u)).then((g) => g.scene)
+    p = (def.kind === 'glb' ? Promise.resolve(key) : assetUrl(key)).then((u) => loader.loadAsync(u)).then((g) => g.scene)
     p.catch(() => scanCache.delete(key))
     scanCache.set(key, p)
   }
@@ -60,7 +60,7 @@ export async function buildAsset(def: AssetDef, values: Values, lod: number): Pr
     object.name = `${def.id}_LOD${lod}`
     return { object, colliders: b.allColliders() }
   }
-  const src = await loadScan(def.scan, lod)
+  const src = await loadModel(def, lod)
   const object = new THREE.Group()
   const inner = src.clone(true)
   const scale = Number(values.scale ?? 1)
@@ -68,6 +68,11 @@ export async function buildAsset(def: AssetDef, values: Values, lod: number): Pr
   inner.traverse((o) => {
     const m = o as THREE.Mesh
     if (!m.isMesh) return
+    if (def.kind === 'glb') {
+      m.userData.shared = true
+      m.castShadow = m.receiveShadow = true
+      return
+    }
     const mat = (m.material as THREE.MeshStandardMaterial).clone()
     mat.color.multiply(tint).multiplyScalar(1 - look.wet * 0.25).lerp(new THREE.Color('#8a7a62'), look.dirt * 0.14)
     mat.roughness = Math.min(1, mat.roughness * look.gloss * (1 - look.wet * 0.72))
@@ -82,7 +87,7 @@ export async function buildAsset(def: AssetDef, values: Values, lod: number): Pr
     m.material = mat
     m.castShadow = m.receiveShadow = true
   })
-  inner.scale.setScalar(scale * (def.fit ?? 1))
+  if (def.kind === 'scan') inner.scale.setScalar(scale * (def.fit ?? 1))
   // pivot: taban ortası
   const box = new THREE.Box3().setFromObject(inner)
   const c = box.getCenter(new THREE.Vector3())
@@ -255,6 +260,7 @@ export function createViewer(host: HTMLElement, onStats: (s: Stats) => void) {
   let token = 0, shownLod = 0, buildMs = 0
 
   function lodFor() {
+    if (current?.items.length === 1 && current.items[0].def.kind === 'glb') return 0
     if (lodMode !== 'auto') return lodMode
     const d = camera.position.distanceTo(focus.center) / Math.max(0.5, focus.radius)
     return d < 5 ? 0 : d < 11 ? 1 : 2

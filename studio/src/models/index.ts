@@ -6,7 +6,13 @@ import { P11 } from './p11'
 import { P12 } from './p12'
 import { SCANS } from './scans'
 import { TREES } from './trees'
-import { METROBUS } from './metrobus'
+
+const METROBUS: AssetDef = {
+  id: 'P08-01', pack: 'P08 Ulaşım', title: 'Otokar KENT XL metrobüs',
+  kind: 'glb', url: location.protocol === 'file:'
+    ? 'https://raw.githubusercontent.com/yuxbie/sakarya/main/metrobus/Sakarya-Metrobus-LED.glb'
+    : './assets/Sakarya-Metrobus-LED.glb',
+}
 
 export const ASSETS: AssetDef[] = [...P01, ...P10, ...P11, ...P12, ...SCANS, ...TREES, METROBUS].sort((a, b) => a.id.localeCompare(b.id))
 export const byId = (id: string) => ASSETS.find((a) => a.id === id)!

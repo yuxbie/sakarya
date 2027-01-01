@@ -120,7 +120,7 @@ P07-07;Özel yapılar;Orta Camii;Referans bekliyor;;;
 P07-08;Özel yapılar;Deprem Müzesi;Referans bekliyor;;;
 P07-09;Özel yapılar;Tarihî Uzun Çarşı;Referans bekliyor;;;
 P07-10;Özel yapılar;Demokrasi Meydanı anıt ve yapıları;Referans bekliyor;;;
-P08-01;Ulaşım;Otokar KENT XL metrobüs;Yenilendi;studio;studio/src/models/metrobus.ts;Broşür dış ölçüleri; teker ve kapı pivotlu; LED düzenlenebilir, 2 bayrak; yan cam/tavan/iç yerleşim yorum
+P08-01;Ulaşım;Otokar KENT XL metrobüs;Hazır;studio;metrobus/Sakarya-Metrobus-LED.glb;Orijinal LED tabelalı model, tek detay seviyesi
 P08-02;Ulaşım;M1 durağı;Planlandı;;;
 P08-03;Ulaşım;metrobüs peronu;Planlandı;;;
 P08-04;Ulaşım;Kart54 validatörü;Planlandı;;;

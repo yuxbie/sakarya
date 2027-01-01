@@ -16,7 +16,7 @@ npm run dev        # geliştirme sunucusu
 | Paket | Kalem | Kaynak |
 |---|---|---|
 | P01 yenileme | 11 / 11 | parametrik (`src/models/p01.ts`, ağaç `trees.ts`) |
-| P08-01 metrobüs | 1 | `src/models/metrobus.ts` |
+| P08-01 metrobüs | 1 | `../metrobus/Sakarya-Metrobus-LED.glb` (orijinal, tek LOD) |
 | P10 çocuk parkı | 17 / 17 | `p10.ts` |
 | P11 açık hava sporu | 13 / 13 | `p11.ts` |
 | P12 mesire | 18 / 18 | `p12.ts` (P12-03 ve P12-08 CC0 tarama) |
@@ -46,6 +46,8 @@ npm run dev        # geliştirme sunucusu
 - `metrics.mjs` üçgen, çizim, süre; GLB doğrulama ve yeniden içe aktarma. Sonuç: `qa/olcum.csv`.
 
 ## Ölçüm (`qa/olcum.csv`)
+
+P08-01 geri yüklenmeden önceki ölçümler aşağıdadır.
 
 77 assetin varsayılan halleri toplamı: LOD0 3,82 milyon, LOD1 1,05 milyon, LOD2 0,32 milyon üçgen. En ağır model apartman (LOD0 426.602). GLB aktarımı 9 örnek modelde denendi (P01-01, 02, 03, 04, 11, P03-01, P08-01, P10-07, P12-01): glTF doğrulayıcıda hata yok, yeniden içe aktarma başarılı. Kalan modellerin GLB'si ayrıca doğrulanmadı. Örnek LOD0+1+2 dosyaları 2–34 MB.
 

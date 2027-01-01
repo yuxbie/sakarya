@@ -188,8 +188,11 @@ export default function App() {
               <div>
                 <p className="font-mono text-[11px] text-emerald-300">{def.id}</p>
                 <h2 className="text-lg font-bold leading-tight">{def.title}</h2>
-                <p className="text-[11px] text-white/50">{def.kind === 'scan' ? 'Taranmış gerçek model · Poly Haven (CC0)' : 'Özgün parametrik model'}{def.note ? ` · ${def.note}` : ''}</p>
+                <p className="text-[11px] text-white/50">{def.kind === 'glb' ? 'Orijinal LED tabelalı model · Tek detay seviyesi' : def.kind === 'scan' ? 'Taranmış gerçek model · Poly Haven (CC0)' : 'Özgün parametrik model'}{def.note ? ` · ${def.note}` : ''}</p>
               </div>
+              {def.kind === 'glb' ? (
+                <a className={btn(true)} href={def.url} download>Orijinal GLB dosyasını indir</a>
+              ) : <>
               <div className="flex flex-wrap gap-1">
                 {PRESETS.map(([n, v]) => <button key={n} className={btn()} onClick={() => replace({ ...v })}>{n}</button>)}
               </div>
@@ -208,6 +211,7 @@ export default function App() {
                 <button className={btn()} onClick={() => file.current?.click()}>JSON yükle</button>
                 <button className={`${btn()} col-span-2`} onClick={() => replace({})}>Sıfırla</button>
               </div>
+              </>}
               <input ref={file} type="file" accept=".json" hidden onChange={async (e) => {
                 const f = e.target.files?.[0]
                 e.target.value = ''

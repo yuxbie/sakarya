@@ -20,7 +20,7 @@ export type AssetDef = {
   title: string
   pack: string
   note?: string
-} & ({ kind: 'proc'; params: Param[]; build: (b: Builder, p: P) => void } | { kind: 'scan'; scan: string; variants?: boolean; fit?: number })
+} & ({ kind: 'glb'; url: string } | { kind: 'proc'; params: Param[]; build: (b: Builder, p: P) => void } | { kind: 'scan'; scan: string; variants?: boolean; fit?: number })
 
 export const proc = (id: string, pack: string, title: string, params: Param[], build: (b: Builder, p: P) => void, note?: string): AssetDef => ({ kind: 'proc', id, pack, title, params, build, note })
 

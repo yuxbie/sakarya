@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import tailwindcss from "@tailwindcss/vite";
@@ -10,7 +11,19 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), viteSingleFile()],
+  plugins: [{
+    name: "original-metrobus",
+    configureServer(server) {
+      server.middlewares.use("/assets/Sakarya-Metrobus-LED.glb", (_req, res) => {
+        res.setHeader("Content-Type", "model/gltf-binary")
+        fs.createReadStream(path.resolve(__dirname, "../metrobus/Sakarya-Metrobus-LED.glb")).pipe(res)
+      })
+    },
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "assets/Sakarya-Metrobus-LED.glb",
+        source: fs.readFileSync(path.resolve(__dirname, "../metrobus/Sakarya-Metrobus-LED.glb")) })
+    },
+  }, react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
