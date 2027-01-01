@@ -16,7 +16,7 @@ const photo: Partial<Record<MatKind, [string, number, number]>> = {
 }
 
 // karanlık taranmış dokular için doğrusal parlaklık kazancı
-const GAIN: Partial<Record<MatKind, number>> = { wood: 2.1, planks: 1.5, granite: 1.7, rooftile: 1.25, bark: 1.4 }
+const GAIN: Partial<Record<MatKind, number>> = { wood: 2.1, planks: 1.5, granite: 1.7, rooftile: 1.25, bark: 1.4, plaster: 1.75 }
 
 const images = new Map<string, HTMLImageElement>()
 export async function preloadPhotos() {

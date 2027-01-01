@@ -32,7 +32,8 @@ for (const spec of list) {
       await viewer.setLight(light)
       const t = performance.now()
       const scene = scenes.find((s) => s.id === id)
-      await viewer.show(scene ? scene.items() : [{ def: assets.find((a) => a.id === id), values: light === 'yagmur' ? { wet: 0.85 } : {}, at: [0, 0, 0] }])
+      if (id.startsWith('old-')) await viewer.showExternal('old/' + id.slice(4) + '.glb')
+      else await viewer.show(scene ? scene.items() : [{ def: assets.find((a) => a.id === id), values: light === 'yagmur' ? { wet: 0.85 } : {}, at: [0, 0, 0] }])
       const build = performance.now() - t
       viewer.frame(yaw, pitch, zoom)
       await new Promise((ok) => setTimeout(ok, 100))

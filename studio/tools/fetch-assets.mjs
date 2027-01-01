@@ -20,19 +20,19 @@ export const TEXTURES = {
   fine_grained_wood: ['wood', 1024], weathered_planks: ['planks', 1024], brushed_concrete: ['concrete', 1024],
   rusty_metal_02: ['rust', 1024], bark_platanus: ['bark', 1024], concrete_pavement_02: ['paving', 2048],
   sandy_gravel_02: ['sand', 1024], forrest_ground_01: ['ground', 1024], granite_tile: ['granite', 1024],
-  rough_plaster_03: ['plaster', 1024], asphalt_02: ['asphalt', 1024], roof_tiles_14: ['rooftile', 1024],
+  white_plaster_02: ['plaster', 1024], asphalt_02: ['asphalt', 1024], roof_tiles_14: ['rooftile', 1024],
 }
 export const HDRIS = { kloofendal_48d_partly_cloudy_puresky: 'day', venice_sunset: 'evening' }
 // id: [LOD0 üçgen hedefi, doku boyutu]
 export const SCANS = {
-  tree_small_02: [180000, 1024], island_tree_02: [160000, 1024], shrub_02: [30000, 512], shrub_04: [30000, 512],
-  grass_medium_01: [12000, 512], flower_gazania: [16000, 512], periwinkle_plant: [20000, 512],
-  wooden_picnic_table: [20000, 1024], painted_wooden_bench: [20000, 1024], modular_street_seating: [30000, 1024],
-  street_lamp_01: [20000, 1024], metal_trash_can: [16000, 1024], exterior_aircon_unit: [20000, 1024],
-  security_camera_01: [14000, 512], modular_chainlink_fence: [40000, 1024], water_manhole_cover: [8000, 1024],
-  concrete_road_barrier: [16000, 1024], fire_hydrant: [24000, 1024], utility_box_01: [6000, 1024],
-  stone_fire_pit: [8000, 1024], boulder_01: [20000, 1024], plastic_monobloc_chair_01: [6000, 512],
-  planter_box_02: [12000, 512], outdoor_table_chair_set_01: [16000, 512],
+  
+  grass_medium_01: [12000, 512], flower_gazania: [16000, 512], 
+  wooden_picnic_table: [20000, 1024], 
+  metal_trash_can: [16000, 1024], exterior_aircon_unit: [20000, 1024],
+  security_camera_01: [14000, 512], water_manhole_cover: [8000, 1024],
+  concrete_road_barrier: [16000, 1024], utility_box_01: [6000, 1024],
+  boulder_01: [20000, 1024], plastic_monobloc_chair_01: [6000, 512],
+  outdoor_table_chair_set_01: [16000, 512],
 }
 
 async function texture(id) {

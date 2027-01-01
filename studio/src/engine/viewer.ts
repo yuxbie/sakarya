@@ -372,6 +372,18 @@ export function createViewer(host: HTMLElement, onStats: (s: Stats) => void) {
   }
 
   return {
+    /** Karşılaştırma: dışarıdan bir GLB'yi aynı ışık ve kamerayla gösterir */
+    async showExternal(url: string) {
+      current = null
+      token++
+      const g = await loader.loadAsync(url)
+      for (const c of [...content.children]) content.remove(c)
+      g.scene.traverse((o) => { o.castShadow = o.receiveShadow = true })
+      content.add(g.scene)
+      focus = new THREE.Box3().setFromObject(content).getBoundingSphere(new THREE.Sphere())
+      placeSun()
+      frameView()
+    },
     async show(items: SceneItem[], reframe = true) {
       current = { items }
       await rebuild()

@@ -1,15 +1,15 @@
 kimlik;paket;öğe;durum;kaynak;çıktı;kontrol
-P01-01;Mevcut atölye;halka · halka bank;Yenilenecek;;;
-P01-02;Mevcut atölye;yol · cadde kesiti;Yenilenecek;;;
-P01-03;Mevcut atölye;blok · apartman ve dükkân;Yenilenecek;;;
-P01-04;Mevcut atölye;agac · geniş yapraklı ağaç;Yenilenecek;;;
-P01-05;Mevcut atölye;aydinlatma · LED direk;Yenilenecek;;;
-P01-06;Mevcut atölye;izgara · drenaj ızgarası;Yenilenecek;;;
-P01-07;Mevcut atölye;doseme · kesme taş;Yenilenecek;;;
-P01-08;Mevcut atölye;baba · reflektörlü baba;Yenilenecek;;;
-P01-09;Mevcut atölye;saksi · yivli saksı;Yenilenecek;;;
-P01-10;Mevcut atölye;parmaklik · korkuluk;Yenilenecek;;;
-P01-11;Mevcut atölye;durak · cam durak;Yenilenecek;;;
+P01-01;Mevcut atölye;halka · halka bank;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-02;Mevcut atölye;yol · cadde kesiti;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-03;Mevcut atölye;blok · apartman ve dükkân;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-04;Mevcut atölye;agac · geniş yapraklı ağaç;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-05;Mevcut atölye;aydinlatma · LED direk;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-06;Mevcut atölye;izgara · drenaj ızgarası;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-07;Mevcut atölye;doseme · kesme taş;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-08;Mevcut atölye;baba · reflektörlü baba;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-09;Mevcut atölye;saksi · yivli saksı;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-10;Mevcut atölye;parmaklik · korkuluk;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
+P01-11;Mevcut atölye;durak · cam durak;Yenilendi;studio;studio/src/models/p01.ts;Eski/yeni aynı kadraj karşılaştırması studio/qa; LOD0/1/2, çarpışma, GLB. Gerçek cihaz FPS yapılmadı
 P02-01;Cephe ve mağaza;PVC pencere (10);Planlandı;;;
 P02-02;Cephe ve mağaza;alüminyum pencere (6);Planlandı;;;
 P02-03;Cephe ve mağaza;ahşap pencere (5);Planlandı;;;
@@ -29,21 +29,21 @@ P02-16;Cephe ve mağaza;kayan LED (3);Planlandı;;;
 P02-17;Cephe ve mağaza;kiremit (5);Planlandı;;;
 P02-18;Cephe ve mağaza;baca (6);Planlandı;;;
 P02-19;Cephe ve mağaza;yağmur oluğu (5);Planlandı;;;
-P03-01;Bina ayrıntıları;klima dış ünitesi;Planlandı;;;
+P03-01;Bina ayrıntıları;klima dış ünitesi;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
 P03-02;Bina ayrıntıları;klima hattı;Planlandı;;;
 P03-03;Bina ayrıntıları;uydu anteni;Planlandı;;;
 P03-04;Bina ayrıntıları;TV anteni;Planlandı;;;
 P03-05;Bina ayrıntıları;doğalgaz kutusu;Planlandı;;;
 P03-06;Bina ayrıntıları;sarı gaz borusu;Planlandı;;;
 P03-07;Bina ayrıntıları;elektrik sayacı;Planlandı;;;
-P03-08;Bina ayrıntıları;Telekom kutusu;Planlandı;;;
+P03-08;Bina ayrıntıları;Telekom kutusu;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
 P03-09;Bina ayrıntıları;fiber kutusu;Planlandı;;;
 P03-10;Bina ayrıntıları;kablo kanalı;Planlandı;;;
 P03-11;Bina ayrıntıları;sarkık kablo;Planlandı;;;
 P03-12;Bina ayrıntıları;zil ve diyafon;Planlandı;;;
 P03-13;Bina ayrıntıları;posta kutusu;Planlandı;;;
 P03-14;Bina ayrıntıları;bina numarası;Planlandı;;;
-P03-15;Bina ayrıntıları;güvenlik kamerası;Planlandı;;;
+P03-15;Bina ayrıntıları;güvenlik kamerası;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
 P03-16;Bina ayrıntıları;pencere demiri;Planlandı;;;
 P03-17;Bina ayrıntıları;çamaşır askılığı;Planlandı;;;
 P03-18;Bina ayrıntıları;balkon saksısı;Planlandı;;;
@@ -58,13 +58,13 @@ P04-05;Yol ve trafik;EDS kamerası;Planlandı;;;
 P04-06;Yol ve trafik;MOBESE direği;Planlandı;;;
 P04-07;Yol ve trafik;sokak adı levhası;Planlandı;;;
 P04-08;Yol ve trafik;yön levhası;Planlandı;;;
-P04-09;Yol ve trafik;beton bariyer;Planlandı;;;
+P04-09;Yol ve trafik;beton bariyer;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
 P04-10;Yol ve trafik;oto korkuluk;Planlandı;;;
 P04-11;Yol ve trafik;plastik bariyer;Planlandı;;;
 P04-12;Yol ve trafik;duba;Planlandı;;;
 P04-13;Yol ve trafik;delinatör;Planlandı;;;
 P04-14;Yol ve trafik;kasis;Planlandı;;;
-P04-15;Yol ve trafik;rögar;Planlandı;;;
+P04-15;Yol ve trafik;rögar;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
 P04-16;Yol ve trafik;hissedilebilir yüzey;Planlandı;;;
 P04-17;Yol ve trafik;erişim rampası;Planlandı;;;
 P04-18;Yol ve trafik;bordür;Planlandı;;;
@@ -72,7 +72,7 @@ P04-19;Yol ve trafik;yaya geçidi;Planlandı;;;
 P04-20;Yol ve trafik;yol reflektörü;Planlandı;;;
 P04-21;Yol ve trafik;elektrik direği;Planlandı;;;
 P04-22;Yol ve trafik;trafo;Planlandı;;;
-P05-01;Kent mobilyaları;belediye çöp kutusu;Planlandı;;;
+P05-01;Kent mobilyaları;belediye çöp kutusu;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
 P05-02;Kent mobilyaları;tekerlekli konteyner;Planlandı;;;
 P05-03;Kent mobilyaları;geri dönüşüm kutusu;Planlandı;;;
 P05-04;Kent mobilyaları;klasik bank;Planlandı;;;
@@ -104,10 +104,10 @@ P06-08;Bitki örtüsü;manolya;Planlandı;;;
 P06-09;Bitki örtüsü;süs eriği;Planlandı;;;
 P06-10;Bitki örtüsü;şimşir;Planlandı;;;
 P06-11;Bitki örtüsü;çit bitkisi;Planlandı;;;
-P06-12;Bitki örtüsü;mevsimlik çiçek;Planlandı;;;
+P06-12;Bitki örtüsü;mevsimlik çiçek;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
 P06-13;Bitki örtüsü;yabani ot;Planlandı;;;
 P06-14;Bitki örtüsü;kuru yaprak;Planlandı;;;
-P06-15;Bitki örtüsü;çim kümesi;Planlandı;;;
+P06-15;Bitki örtüsü;çim kümesi;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
 P06-16;Bitki örtüsü;kök;Planlandı;;;
 P06-17;Bitki örtüsü;ağaç dip ızgarası;Planlandı;;;
 P07-01;Özel yapılar;Orhan Camii;Referans bekliyor;;;
@@ -248,8 +248,8 @@ P16-07;Pazar ve ticaret;manav reyonu;Planlandı;;;
 P16-08;Pazar ve ticaret;fırın tezgâhı;Planlandı;;;
 P16-09;Pazar ve ticaret;döner tezgâhı;Planlandı;;;
 P16-10;Pazar ve ticaret;çay ocağı;Planlandı;;;
-P16-11;Pazar ve ticaret;kafe masası;Planlandı;;;
-P16-12;Pazar ve ticaret;sandalye;Planlandı;;;
+P16-11;Pazar ve ticaret;kafe masası;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
+P16-12;Pazar ve ticaret;sandalye;Hazır model eklendi (CC0);studio;studio/public/assets/scan;Poly Haven CC0 tarama, LOD0/1/2; yerel (Sakarya) tip uygunluğu sahada doğrulanmadı
 P16-13;Pazar ve ticaret;kafe şemsiyesi;Planlandı;;;
 P16-14;Pazar ve ticaret;menü panosu;Planlandı;;;
 P16-15;Pazar ve ticaret;dondurma dolabı;Planlandı;;;

@@ -167,6 +167,7 @@ export class Builder {
       const k = Math.max(1, Math.ceil(d / step))
       for (let j = 1; j <= k; j++) dense.push(a.clone().lerp(b, j / k))
     }
+    if (dense.length < 2) return
     const sides = o.sides ?? this.n(radius > 0.05 ? 28 : radius > 0.02 ? 18 : 12, 5)
     this.sweep(m, dense, sides, radius, o.radiusEnd ?? radius, o.closed ? false : (o.caps ?? true), o.tint)
   }
@@ -281,10 +282,13 @@ export class Builder {
     const cu = this.n(nu, 4), cv = this.n(nv, 3)
     const grid: THREE.Vector3[][] = []
     for (let i = 0; i <= cu; i++) { grid.push([]); for (let j = 0; j <= cv; j++) grid[i].push(f(i / cu, j / cv)) }
-    const normal = (i: number, j: number) => {
+    const normal = (i: number, j: number): THREE.Vector3 => {
       const du = grid[Math.min(cu, i + 1)][j].clone().sub(grid[Math.max(0, i - 1)][j])
       const dv = grid[i][Math.min(cv, j + 1)].clone().sub(grid[i][Math.max(0, j - 1)])
-      return du.cross(dv).normalize()
+      const n = du.cross(dv)
+      // üçgen yüzlerde tepe noktaya çöker: komşu sıranın normali
+      if (n.lengthSq() < 1e-12 && j > 0) return normal(i, j - 1)
+      return n.normalize()
     }
     for (const side of [1, -1]) {
       const pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = []
@@ -354,9 +358,9 @@ export class Builder {
   }
 
   /** Türkçe yazılı levha yüzeyi (canvas dokusu). +Z'ye bakar. */
-  signs: { lines: string[]; w: number; h: number; at: V3; rot: V3; bg: string; fg: string; glow: number }[] = []
-  sign(lines: string[], w: number, h: number, at: V3, o: { rot?: V3; bg?: string; fg?: string; glow?: number } = {}) {
-    this.signs.push({ lines, w, h, at, rot: o.rot ?? [0, 0, 0], bg: o.bg ?? '#f4f1e8', fg: o.fg ?? '#1c3a5e', glow: o.glow ?? 0 })
+  signs: { lines: string[]; w: number; h: number; at: V3; rot: V3; bg: string; fg: string; glow: number; draw?: (x: CanvasRenderingContext2D, w: number, h: number) => void }[] = []
+  sign(lines: string[], w: number, h: number, at: V3, o: { rot?: V3; bg?: string; fg?: string; glow?: number; draw?: (x: CanvasRenderingContext2D, w: number, h: number) => void } = {}) {
+    this.signs.push({ lines, w, h, at, rot: o.rot ?? [0, 0, 0], bg: o.bg ?? '#f4f1e8', fg: o.fg ?? '#1c3a5e', glow: o.glow ?? 0, draw: o.draw })
   }
 
   /** File / tel örgü: dört köşe (sol-alt, sağ-alt, sağ-üst, sol-üst), alfa kesmeli gerçek göz ölçüsü */
@@ -463,6 +467,7 @@ export class Builder {
       x.textAlign = 'center'
       x.textBaseline = 'middle'
       const row = (c.height * 0.9) / s.lines.length
+      s.draw?.(x, c.width, c.height)
       s.lines.forEach((line, i) => {
         let f = row * (i === 0 ? 0.74 : 0.56)
         x.font = `${i === 0 ? 800 : 600} ${f}px Arial, sans-serif`
