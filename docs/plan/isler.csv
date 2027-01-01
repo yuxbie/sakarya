@@ -1,0 +1,14 @@
+id;alan;is;bagimlilik;durum;kabul;sorumlu
+P00;Merkez;Kaynak sayimi;;Hazir;557 benzersiz aday;
+P01;Orhan ve Bankalar;Guncel donemi belirle;P00;Bekliyor;Tarihli izinli genel goruntuler;
+P02;Orhan;Olcekli plan ve kot arastirmasi;P00;Bekliyor;Datum ve kontrol belgesi;
+P03;Bankalar;Iki yonlu kapi sayimi;P01;Bekliyor;Iki koseli kesit ve tum acikliklar;
+P04;Pilot;Yatay ve dusey kontrol agi;P02;Bekliyor;Bagimsiz kontrol noktalari;
+P05;Pilot;Ilk kose ve komsularinin cephe olcumu;P03+P04;Bekliyor;Kapanis ve derinlik testi;
+P06;Orhan;Cami ve sadirvan ozel model;P01+P04;Bekliyor;Tum cepheler ve siluet;
+P07;Bankalar;Bir vitrin ve ust kat;P05;Bekliyor;K01 K02 K03 testi;
+P08;Bankalar;Iki sokak yuzunun uretimi;P07;Bekliyor;Dogrulanmis kapi sirasi;
+P09;Pilot;Zemin donati ve agaclar;P04+P05;Bekliyor;Kaldirim ve esik kotlari;
+P10;Uzun Carsi girisi;Baglanti ve gece testi;P06+P08+P09;Bekliyor;Iki yonlu kesintisiz yuruyus;
+P11;Pilot;Motor ve performans olcumu;P10;Bekliyor;Hedef cihaz raporu;
+P12;Pilot;Kabul ve kapsam raporu;P11;Bekliyor;Acik engel bulunmamasi;

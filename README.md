@@ -1,5 +1,7 @@
 # Sakarya 3D
 
+[Üretim planı](docs/PLAN.md) · [Asset kataloğu](docs/plan/ASSETLER.md) · [Üretim promptu](docs/plan/PROMPT.md)
+
 Adapazarı merkezinden başlayarak Sakarya’yı oyunlarda kullanılabilecek gerçek ölçekli bir 3B ortama dönüştürme projesi. Kent verileri ve deneme modelleri ayrı tutulur. Doğrulanamayan ölçüler boş bırakılır.
 
 ![Sakarya metrobüsü](metrobus/on.png)
