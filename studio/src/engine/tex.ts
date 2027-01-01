@@ -215,20 +215,21 @@ function procedural(kind: MatKind, color: string, wear: number, size: number): M
 function maps(kind: MatKind, color: string, look: Look): Maps {
   const p = photo[kind]
   const wear = Math.round(look.wear * 5) / 5
-  const size = [p ? 2048 : 512, 512, 256][look.lod]
-  const key = p ? `${p[0]}.${size}` : `${kind}.${color}.${wear}.${size}`
+  const size = [p ? (kind === 'paving' ? 2048 : 1024) : 512, 512, 256][look.lod]
+  const key = p ? `${p[0]}.${size}.${GAIN[kind] ?? 1}.${kind === 'plaster'}` : `${kind}.${color}.${wear}.${size}`
   let m = cache.get(key)
   if (!m) {
     if (p)
       m = {
         // sıva boyanacağı için renksizleştirilip açılır
-        map: imageTex(images.get(p[0] + '_diff')!, size, true, kind === 'plaster' ? 'grayscale(0.92) brightness(1.62)' : 'none'),
+        map: imageTex(images.get(p[0] + '_diff')!, size, true, kind === 'plaster' ? 'grayscale(0.92) brightness(1.62)' : `brightness(${Math.pow(GAIN[kind] ?? 1, 0.46).toFixed(2)})`),
         normal: imageTex(images.get(p[0] + '_nor')!, size, false),
         arm: imageTex(images.get(p[0] + '_arm')!, size, false),
         tile: p[1],
       }
     else m = procedural(kind, color, wear, size)
     for (const t of [m.map, m.normal, m.arm]) {
+      t.userData.mimeType = 'image/jpeg'
       t.wrapS = t.wrapT = THREE.RepeatWrapping
       t.anisotropy = 8
     }
@@ -276,7 +277,7 @@ export function material(kind: MatKind, color: string, look: Look): THREE.MeshSt
   for (const t of [mat.map!, mat.normalMap!, mat.aoMap!]) t.repeat.set(rep, rep)
   mat.roughness = Math.max(0.05, look.gloss * (1 - wet * 0.72))
   if (kind === 'plaster') mat.aoMapIntensity = 0.35
-  if (isPhoto) { mat.metalness = photo[kind]![2]; mat.color.multiplyScalar(GAIN[kind] ?? 1) }
+  if (isPhoto) { mat.metalness = photo[kind]![2] }
   mat.color.multiplyScalar(1 - wet * (kind === 'sand' || kind === 'concrete' || kind === 'ground' || kind === 'rubber' ? 0.42 : 0.18))
   if (look.lod === 2) {
     mat.normalMap = null

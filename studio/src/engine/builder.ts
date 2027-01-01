@@ -150,10 +150,11 @@ export class Builder {
     const axis = (len: number) => {
       const half = len / 2, inner = half - r
       const out: number[] = []
-      if (r > 0) out.push(-half, -half + r * 0.45)
+      const round = r >= 0.018
+      if (r > 0) { out.push(-half); if (round) out.push(-half + r * 0.45) }
       const count = this.lod === 0 ? Math.min(24, Math.max(1, Math.ceil((inner * 2) / cell))) : this.lod === 1 ? Math.min(6, Math.max(1, Math.ceil(len / 0.8))) : 1
       for (let i = 0; i <= count; i++) out.push(-inner + (inner * 2 * i) / count)
-      if (r > 0) out.push(half - r * 0.45, half)
+      if (r > 0) { if (round) out.push(half - r * 0.45); out.push(half) }
       return out
     }
     const ax = [axis(w), axis(h), axis(d)]

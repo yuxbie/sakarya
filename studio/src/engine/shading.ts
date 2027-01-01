@@ -77,7 +77,7 @@ export function bakeShading(group: THREE.Group, look: Look, originY: number) {
       const soot = Math.max(0, -N.y) * look.dirt * 0.22
       const r = col.getX(i), gg = col.getY(i), b = col.getZ(i)
       const k = open * (1 - soot) * (1 - Math.max(0, n * n2 - 0.25) * look.dirt * 0.4)
-      col.setXYZ(i, r * k * (1 - splash * 0.34 - dust * 0.06), gg * k * (1 - splash * 0.46 - dust * 0.14), b * k * (1 - splash * 0.6 - dust * 0.3))
+      col.setXYZ(i, Math.min(1, r * k * (1 - splash * 0.34 - dust * 0.06)), Math.min(1, gg * k * (1 - splash * 0.46 - dust * 0.14)), Math.min(1, b * k * (1 - splash * 0.6 - dust * 0.3)))
     }
   }
 }
